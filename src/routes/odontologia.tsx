@@ -3,7 +3,7 @@ import { SpecialtyPage } from "@/components/specialty-page";
 import { buildPageHead, buildSpecialtyGraph } from "@/lib/seo";
 import img from "@/assets/odontologia.jpg";
 
-const TITLE = "Consultorios de Odontología en Tolosa | +consultorios";
+const TITLE = "Consultorios de Odontología en Tolosa | Mas Consultorios";
 const DESCRIPTION =
   "Atención odontológica en Tolosa, La Plata, con equipamiento moderno, materiales de calidad y profesionales capacitados. Reservá tu turno por WhatsApp.";
 
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/odontologia")({
       title: TITLE,
       description: DESCRIPTION,
       ogImage: img,
-      ogImageAlt: "Consultorio de Odontología en +consultorios, Tolosa, La Plata",
+      ogImageAlt: "Consultorio de Odontología en Mas Consultorios, Tolosa, La Plata",
       jsonLd: buildSpecialtyGraph({
         path: "/odontologia",
         name: "Odontología",

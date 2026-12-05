@@ -18,7 +18,7 @@ import fonoImg from "@/assets/fonoaudiologia.jpg";
 import medGenImg from "@/assets/medicina-general.jpg";
 import multiImg from "@/assets/multiespacio.jpg";
 
-const HOME_TITLE = "+consultorios — Consultorios médicos en Tolosa, La Plata";
+const HOME_TITLE = "Mas Consultorios — Consultorios médicos en Tolosa, La Plata";
 const HOME_DESCRIPTION =
   "Odontología, fonoaudiología y medicina integral en Tolosa, La Plata. Reservá tu turno online o por WhatsApp. Próximamente psicología y nutrición.";
 
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       title: HOME_TITLE,
       description: HOME_DESCRIPTION,
-      ogImageAlt: "Espacio de +consultorios con luz natural en Tolosa, La Plata",
+      ogImageAlt: "Espacio de Mas Consultorios con luz natural en Tolosa, La Plata",
       jsonLd: buildHomeGraph({
         title: HOME_TITLE,
         description: HOME_DESCRIPTION,
@@ -168,7 +168,7 @@ function Home() {
       <section className="relative h-[100vh] min-h-[640px] w-full overflow-hidden">
         <img
           src={heroImg}
-          alt="Espacio de +consultorios con luz natural"
+          alt="Espacio de Mas Consultorios con luz natural"
           className="absolute inset-0 h-full w-full object-cover"
           loading="eager"
           fetchPriority="high"
@@ -182,7 +182,7 @@ function Home() {
         <div className="container-fluid relative z-10 flex h-full flex-col justify-end pb-20 pt-32 text-primary-foreground">
           <h1 className="animate-fade-up">
             <span className="sr-only">
-              +consultorios — Consultorios médicos en Tolosa, La Plata
+              Mas Consultorios — Consultorios médicos en Tolosa, La Plata
             </span>
             <img
               src={logoWhite}
@@ -224,7 +224,7 @@ function Home() {
             En{" "}
             <img
               src={logoColor}
-              alt="+consultorios"
+              alt="Mas Consultorios"
               width={800}
               height={307}
               className="mx-1.5 inline-block h-[1.35em] w-auto align-[-0.2em]"
@@ -411,7 +411,7 @@ function Home() {
         </div>
         <div className="overflow-hidden rounded-[2rem] border border-border/60 shadow-sm">
           <iframe
-            title="Ubicación de +consultorios — Calle 17 343, Tolosa, La Plata"
+            title="Ubicación de Mas Consultorios — Calle 17 343, Tolosa, La Plata"
             src={CONTACT.mapsEmbedUrl}
             className="h-[380px] w-full border-0 sm:h-[480px] lg:h-[520px]"
             loading="lazy"

@@ -99,7 +99,7 @@ function buildBaseGraph(): Record<string, unknown>[] {
     "@type": ["MedicalClinic", "LocalBusiness"],
     "@id": IDS.organization,
     name: CONTACT.brandName,
-    alternateName: CONTACT.alternateName,
+    alternateName: [...CONTACT.alternateName],
     url: `${SITE_URL}/`,
     logo: {
       "@type": "ImageObject",

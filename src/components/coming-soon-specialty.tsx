@@ -42,7 +42,7 @@ export function ComingSoonSpecialty({
             </p>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               {subtitle ??
-                `Estamos preparando el espacio de ${title.toLowerCase()} para recibirte muy pronto en +consultorios. Si querés consultar disponibilidad o recibir novedades cuando abramos agenda, escribinos por WhatsApp.`}
+                `Estamos preparando el espacio de ${title.toLowerCase()} para recibirte muy pronto en Mas Consultorios. Si querés consultar disponibilidad o recibir novedades cuando abramos agenda, escribinos por WhatsApp.`}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <a

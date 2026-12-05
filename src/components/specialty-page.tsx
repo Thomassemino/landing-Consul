@@ -55,7 +55,7 @@ export function SpecialtyPage({ data }: { data: SpecialtyContent }) {
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] lg:aspect-[3/4] lg:translate-y-8">
                 <img
                   src={data.image}
-                  alt={`Consultorio de ${data.title} en +consultorios, Tolosa, La Plata`}
+                  alt={`Consultorio de ${data.title} en Mas Consultorios, Tolosa, La Plata`}
                   className="h-full w-full object-cover"
                   loading="eager"
                   fetchPriority="high"

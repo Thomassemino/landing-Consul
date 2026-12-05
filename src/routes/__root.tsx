@@ -20,7 +20,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <img
           src={logoColor}
-          alt="+consultorios"
+          alt="Mas Consultorios"
           width={800}
           height={307}
           className="mx-auto h-20 w-auto"
@@ -66,15 +66,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "+consultorios — Atención médica que se siente bien" },
+      { title: "Mas Consultorios — Atención médica que se siente bien" },
       { name: "description", content: "Un espacio donde la calidez humana se encuentra con la excelencia profesional." },
-      { name: "author", content: "+consultorios" },
+      { name: "author", content: "Mas Consultorios" },
       { name: "theme-color", content: "#004b6d" },
-      { property: "og:title", content: "+consultorios" },
+      { property: "og:title", content: "Mas Consultorios" },
       { property: "og:description", content: "Un espacio donde la calidez humana se encuentra con la excelencia profesional." },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "es_AR" },
-      { property: "og:site_name", content: "+consultorios" },
+      { property: "og:site_name", content: "Mas Consultorios" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

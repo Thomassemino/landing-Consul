@@ -1,4 +1,4 @@
-# AGENTS.md — Reglas de SEO, GEO y Visibilidad IA (+consultorios)
+# AGENTS.md — Reglas de SEO, GEO y Visibilidad IA (Mas Consultorios)
 
 ## 1. Archivos raíz obligatorios
 - Mantener `/public/robots.txt` permitiendo crawlers de búsqueda e IA (`Googlebot`, `OAI-SearchBot`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`) y declarando `Sitemap: https://masconsultorios.com/sitemap.xml`.

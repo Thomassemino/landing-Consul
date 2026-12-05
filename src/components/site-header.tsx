@@ -43,10 +43,10 @@ export function SiteHeader() {
       }`}
     >
       <div className="container-fluid flex items-center justify-between py-5">
-        <Link to="/" aria-label="+consultorios — Inicio" className="flex items-center">
+        <Link to="/" aria-label="Mas Consultorios — Inicio" className="flex items-center">
           <img
             src={solid ? logoColor : logoWhite}
-            alt="+consultorios"
+            alt="Mas Consultorios"
             width={800}
             height={307}
             className="h-10 w-auto sm:h-11"

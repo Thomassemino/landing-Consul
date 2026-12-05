@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ComingSoonSpecialty } from "@/components/coming-soon-specialty";
 import { buildPageHead, buildSpecialtyGraph } from "@/lib/seo";
 
-const TITLE = "Psicología en Tolosa | Próximamente — +consultorios";
+const TITLE = "Psicología en Tolosa | Próximamente — Mas Consultorios";
 const DESCRIPTION =
-  "Próximamente atención en psicología en +consultorios, Calle 17 343, Tolosa, La Plata. Consultanos por WhatsApp para conocer disponibilidad y novedades.";
+  "Próximamente atención en psicología en Mas Consultorios, Calle 17 343, Tolosa, La Plata. Consultanos por WhatsApp para conocer disponibilidad y novedades.";
 
 export const Route = createFileRoute("/psicologia")({
   head: () =>
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/psicologia")({
       path: "/psicologia",
       title: TITLE,
       description: DESCRIPTION,
-      ogImageAlt: "Psicología en +consultorios, Tolosa, La Plata",
+      ogImageAlt: "Psicología en Mas Consultorios, Tolosa, La Plata",
       jsonLd: buildSpecialtyGraph({
         path: "/psicologia",
         name: "Psicología",

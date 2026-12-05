@@ -3,7 +3,7 @@ import { SpecialtyPage } from "@/components/specialty-page";
 import { buildPageHead, buildSpecialtyGraph } from "@/lib/seo";
 import img from "@/assets/fonoaudiologia.jpg";
 
-const TITLE = "Fonoaudiología en Tolosa, La Plata | +consultorios";
+const TITLE = "Fonoaudiología en Tolosa, La Plata | Mas Consultorios";
 const DESCRIPTION =
   "Atención fonoaudiológica en Tolosa, La Plata, dedicada a tu voz, audición y deglución. Seguimiento personalizado para niños y adultos. Reservá tu turno.";
 
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/fonoaudiologia")({
       title: TITLE,
       description: DESCRIPTION,
       ogImage: img,
-      ogImageAlt: "Consultorio de Fonoaudiología en +consultorios, Tolosa, La Plata",
+      ogImageAlt: "Consultorio de Fonoaudiología en Mas Consultorios, Tolosa, La Plata",
       jsonLd: buildSpecialtyGraph({
         path: "/fonoaudiologia",
         name: "Fonoaudiología",

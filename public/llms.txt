@@ -1,6 +1,6 @@
-# +consultorios
+# Mas Consultorios
 
-> Consultorios médicos en Tolosa, La Plata (Calle 17 343, B1906FAG, Provincia de Buenos Aires, Argentina). Un espacio donde la calidez humana se encuentra con la excelencia profesional.
+> Consultorios médicos en Tolosa, La Plata (Calle 17 343, B1902CWM, Provincia de Buenos Aires, Argentina). Un espacio donde la calidez humana se encuentra con la excelencia profesional.
 
 ## Especialidades activas
 
@@ -11,8 +11,8 @@
 
 ## Próximamente
 
-- [Psicología](https://masconsultorios.com/psicologia): Próximamente disponible en +consultorios.
-- [Nutrición](https://masconsultorios.com/nutricion): Próximamente disponible en +consultorios.
+- [Psicología](https://masconsultorios.com/psicologia): Próximamente disponible en Mas Consultorios.
+- [Nutrición](https://masconsultorios.com/nutricion): Próximamente disponible en Mas Consultorios.
 
 ## Preguntas frecuentes
 
@@ -24,9 +24,10 @@
 
 ## Ubicación y contacto
 
-- **Nombre:** +consultorios
-- **Dirección:** Calle 17 343, B1906FAG Tolosa, La Plata, Provincia de Buenos Aires, Argentina
+- **Nombre:** Mas Consultorios
+- **Dirección:** Calle 17 343, B1902CWM Tolosa, La Plata, Provincia de Buenos Aires, Argentina
 - **Teléfono / WhatsApp:** +54 221 400-2720 (`221 400-2720`)
 - **Email:** masconsultorios@gmail.com
 - **WhatsApp directo:** https://wa.me/5492214002720
-- **Google Maps:** https://www.google.com/maps/search/?api=1&query=C.%2017%20343%2C%20B1906%20Tolosa%2C%20Provincia%20de%20Buenos%20Aires
+- **Instagram:** https://www.instagram.com/masconsultorios/
+- **Google Maps:** https://www.google.com/maps/place/Mas+Consultorios/@-34.9067831,-57.9831059,17z/data=!3m1!4b1!4m6!3m5!1s0x95a2e748cf42eb9d:0xb0c2c026f082f45b!8m2!3d-34.9067831!4d-57.9831059!16s%2Fg%2F11_210p855?hl=es-419

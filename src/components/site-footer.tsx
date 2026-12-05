@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="lg:col-span-5">
           <img
             src={logoColor}
-            alt="+consultorios"
+            alt="Mas Consultorios"
             width={800}
             height={307}
             loading="lazy"
@@ -45,6 +45,16 @@ export function SiteFooter() {
               </li>
               <li><a href={`mailto:${CONTACT.email}`} className="inline-block py-2.5 text-foreground hover:text-secondary transition-colors [overflow-wrap:anywhere]">{CONTACT.email}</a></li>
               <li><a href={CONTACT.phoneTel} className="inline-block py-2.5 text-foreground hover:text-secondary transition-colors">{CONTACT.phoneDisplay}</a></li>
+              <li>
+                <a
+                  href={CONTACT.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block py-2 text-foreground hover:text-secondary transition-colors"
+                >
+                  Instagram {CONTACT.instagramHandle}
+                </a>
+              </li>
               <li className="pt-2">
                 <a
                   href={CONTACT.whatsappUrl}
@@ -61,7 +71,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container-fluid mt-16 flex flex-col gap-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} +consultorios — Todos los derechos reservados</p>
+        <p>© {new Date().getFullYear()} Mas Consultorios — Todos los derechos reservados</p>
       </div>
     </footer>
   );
