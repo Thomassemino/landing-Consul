@@ -10,6 +10,7 @@ import {
 
 import appCss from "../styles.css?url";
 import logoColor from "@/assets/logo-color.webp";
+import { BookingProvider } from "@/components/booking-dialog";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -66,7 +67,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "+consultorios — Atención médica que se siente bien" },
-      { name: "description", content: "Un conglomerado de consultorios médicos pensado para que tu atención se sienta tranquila, humana y profesional." },
+      { name: "description", content: "Un espacio donde la calidez humana se encuentra con la excelencia profesional." },
       { name: "author", content: "+consultorios" },
       { name: "theme-color", content: "#004b6d" },
       { property: "og:title", content: "+consultorios" },
@@ -113,9 +114,11 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteHeader />
-      <Outlet />
-      <SiteFooter />
+      <BookingProvider>
+        <SiteHeader />
+        <Outlet />
+        <SiteFooter />
+      </BookingProvider>
     </QueryClientProvider>
   );
 }

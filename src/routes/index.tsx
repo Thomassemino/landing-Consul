@@ -1,9 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import heroImg from "@/assets/hero.jpg";
+import logoColor from "@/assets/logo-color.webp";
 import logoWhite from "@/assets/logo-white.webp";
-import { MessageCircle, Phone } from "lucide-react";
+import { Calendar, ExternalLink, MapPin, MessageCircle } from "lucide-react";
 import { CONTACT } from "@/lib/contact";
+import { MasMark } from "@/components/mas-mark";
+import { useBooking } from "@/components/booking-dialog";
 import odontoImg from "@/assets/odontologia.jpg";
 import fonoImg from "@/assets/fonoaudiologia.jpg";
 import medGenImg from "@/assets/medicina-general.jpg";
@@ -16,7 +19,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Odontología, fonoaudiología, medicina general y un espacio multiespacio. Una atención cercana, profesional y a tu ritmo.",
+          "Odontología, fonoaudiología, medicina integral, psicología y nutrición. Un espacio donde la calidez humana se encuentra con la excelencia profesional.",
       },
     ],
   }),
@@ -30,71 +33,123 @@ const specialties = [
     name: "Odontología",
     blurb: "Cuidados dentales con tiempo, precisión y mucha calma.",
     image: odontoImg,
+    comingSoon: false,
   },
   {
     slug: "fonoaudiologia",
     to: "/fonoaudiologia" as const,
     name: "Fonoaudiología",
-    blurb: "Acompañamiento para tu voz, tu audición y tu comunicación.",
+    blurb: "Acompañamiento para tu voz, tu audición y tu deglución.",
     image: fonoImg,
+    comingSoon: false,
   },
   {
-    slug: "medicina-general",
-    to: "/medicina-general" as const,
-    name: "Medicina general",
+    slug: "medicina-integral",
+    to: "/medicina-integral" as const,
+    name: "Medicina integral",
     blurb: "Una mirada integral cuando necesitás escuchar a tu cuerpo.",
     image: medGenImg,
+    comingSoon: false,
   },
   {
-    slug: "multiespacio",
-    to: "/multiespacio" as const,
-    name: "Multiespacio",
-    blurb: "Un consultorio versátil para distintas consultas y especialidades.",
+    slug: "psicologia",
+    to: "/psicologia" as const,
+    name: "Psicología",
+    blurb: "Próximamente.",
     image: multiImg,
+    comingSoon: true,
+  },
+  {
+    slug: "nutricion",
+    to: "/nutricion" as const,
+    name: "Nutrición",
+    blurb: "Próximamente.",
+    image: multiImg,
+    comingSoon: true,
   },
 ];
 
-const steps = [
-  {
-    title: "Pedís tu turno",
-    text: "Elegís la especialidad y el horario que más te acomoda. En minutos, sin vueltas.",
-  },
-  {
-    title: "Te recibimos",
-    text: "Llegás al consultorio y te recibimos en un espacio pensado para que te sientas tranquilo.",
-  },
-  {
-    title: "Atención sin apuro",
-    text: "Tu consulta sucede a tu ritmo. Preguntás, escuchás, y salís con un plan claro.",
-  },
-];
-
-const faqs = [
-  {
-    q: "¿Cómo reservo un turno?",
-    a: "Podés escribirnos por WhatsApp o llamarnos. Te respondemos en el día y coordinamos el horario que mejor te quede.",
-  },
-  {
-    q: "¿Atienden obras sociales?",
-    a: "Sí, trabajamos con varias coberturas. Cuando reserves, te confirmamos si tu plan está incluido o las opciones particulares.",
-  },
-  {
-    q: "¿Puedo ir con un acompañante?",
-    a: "Por supuesto. Sabemos que a veces venir acompañado hace la diferencia. Hay espacio para que te esperen con comodidad.",
-  },
-  {
-    q: "¿Qué pasa si tengo que cancelar?",
-    a: "Avisanos con tiempo y reprogramamos sin problema. Lo importante es que vengas cuando estés listo.",
-  },
-  {
-    q: "¿Las instalaciones son accesibles?",
-    a: "Sí. Los consultorios cuentan con accesos adaptados y espacios amplios para que el tránsito sea cómodo para todos.",
-  },
-];
+interface FaqItem {
+  q: string;
+  a: ReactNode;
+}
 
 function Home() {
   const [hovered, setHovered] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const { openBooking } = useBooking();
+
+  const faqs: FaqItem[] = [
+    {
+      q: "¿Cómo reservo un turno?",
+      a: (
+        <p>
+          Podés{" "}
+          <button
+            type="button"
+            onClick={() => openBooking()}
+            className="cursor-pointer font-medium text-secondary underline underline-offset-4 transition-colors hover:text-primary"
+          >
+            reservar desde acá
+          </button>{" "}
+          o{" "}
+          <a
+            href={CONTACT.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-secondary underline underline-offset-4 transition-colors hover:text-primary"
+          >
+            mandarnos un WhatsApp
+          </a>
+          . Te respondemos en el día y coordinamos el horario que mejor te quede.
+        </p>
+      ),
+    },
+    {
+      q: "¿Atienden obras sociales?",
+      a: (
+        <p>
+          Trabajamos con distintas obras sociales y prepagas, según la especialidad
+          y el profesional. Consultanos indicando qué especialidad necesitás y
+          cuál es tu cobertura. Te informaremos sobre las opciones disponibles,
+          incluyendo la atención particular.
+        </p>
+      ),
+    },
+    {
+      q: "¿Puedo ir con un acompañante?",
+      a: (
+        <p>
+          Por supuesto. Sabemos que a veces venir acompañado hace la diferencia.
+          Hay espacio para que te esperen con comodidad.
+        </p>
+      ),
+    },
+    {
+      q: "¿Qué pasa si tengo que cancelar?",
+      a: (
+        <div className="space-y-3">
+          <p>
+            Si necesitás cancelar o reprogramar tu turno, te pedimos que nos
+            avises con al menos 24 horas de anticipación.
+          </p>
+          <p>
+            Las cancelaciones realizadas con menos de 24 horas de anticipación
+            o la inasistencia al turno podrán implicar el cobro de la consulta.
+          </p>
+        </div>
+      ),
+    },
+    {
+      q: "¿Las instalaciones son accesibles?",
+      a: (
+        <p>
+          Sí. Los consultorios cuentan con accesos adaptados y espacios amplios
+          para que el tránsito sea cómodo para todos.
+        </p>
+      ),
+    },
+  ];
 
   return (
     <main>
@@ -111,10 +166,7 @@ function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_rgba(0,0,0,0.35),_transparent_60%)]" />
 
         <div className="container-fluid relative z-10 flex h-full flex-col justify-end pb-20 pt-32 text-primary-foreground">
-          <p className="eyebrow !text-primary-foreground/80 animate-fade-up">
-            Conglomerado de consultorios médicos
-          </p>
-          <h1 className="mt-6 animate-fade-up">
+          <h1 className="animate-fade-up">
             <span className="sr-only">+consultorios</span>
             <img
               src={logoWhite}
@@ -126,11 +178,14 @@ function Home() {
             />
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-primary-foreground/90 animate-fade-up sm:text-xl">
-            Un lugar para atenderte con tranquilidad. Donde la consulta empieza
-            cuando entrás y termina cuando vos lo decidís.
+            Un espacio donde la calidez humana se encuentra con la excelencia
+            profesional.
           </p>
           <div className="mt-12 flex flex-wrap gap-4 animate-fade-up">
-            <a href="#especialidades" className="btn-primary !bg-primary-foreground !text-primary hover:!bg-secondary hover:!text-primary-foreground">
+            <a
+              href="#especialidades"
+              className="btn-primary !bg-primary-foreground !text-primary hover:!bg-secondary hover:!text-primary-foreground"
+            >
               Conocé las especialidades
             </a>
             <a href="#contacto" className="btn-ghost">
@@ -138,23 +193,28 @@ function Home() {
             </a>
           </div>
         </div>
-
-        <div className="absolute bottom-8 right-[clamp(1.25rem,5vw,5rem)] z-10 hidden items-center gap-3 text-xs uppercase tracking-[0.3em] text-primary-foreground/70 sm:flex">
-          <span className="h-px w-12 bg-primary-foreground/50" />
-          Pacientes primero
-        </div>
       </section>
 
       {/* INTRO */}
       <section className="container-fluid grid gap-12 py-32 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="eyebrow">Nuestra forma</p>
+          <p className="eyebrow">Nuestra filosofía</p>
         </div>
         <div className="lg:col-span-7">
-          <p className="font-display text-3xl leading-[1.25] text-primary sm:text-4xl lg:text-5xl">
-            Creemos que atenderse no debería ser apurado, ni frío, ni complicado.
-            Diseñamos cada consultorio para que tu visita se sienta como una pausa
-            <span className="text-secondary"> bien cuidada</span>.
+          <p className="font-display text-3xl leading-[1.2] text-primary sm:text-4xl lg:text-5xl">
+            Cuidarte merece un espacio diferente.
+          </p>
+          <p className="mt-6 text-lg leading-relaxed text-foreground/85 sm:text-xl lg:text-2xl">
+            En{" "}
+            <img
+              src={logoColor}
+              alt="+consultorios"
+              width={800}
+              height={307}
+              className="mx-1.5 inline-block h-[1.35em] w-auto align-[-0.2em]"
+            />{" "}
+            reunimos profesionales, especialidades y espacios diseñados para que
+            cada visita sea una experiencia de bienestar, confianza y calidad.
           </p>
         </div>
       </section>
@@ -179,11 +239,11 @@ function Home() {
           <div className="min-w-0 lg:col-span-4">
             <p className="eyebrow !text-primary-foreground/70">Especialidades</p>
             <h2 className="mt-6 text-5xl !text-primary-foreground lg:text-6xl">
-              Elegí cómo querés cuidarte.
+              La comodidad de encontrar todo en un mismo lugar.
             </h2>
             <p className="mt-6 max-w-sm text-primary-foreground/80 leading-relaxed">
-              Cada especialidad tiene su espacio propio, pensado para que la
-              consulta fluya sin distracciones.
+              Cada especialidad tiene su espacio propio, para brindarte una
+              atención cómoda, personalizada y de calidad.
             </p>
           </div>
           <ul className="min-w-0 lg:col-span-8 lg:pl-8">
@@ -193,22 +253,28 @@ function Home() {
                   to={s.to}
                   onMouseEnter={() => setHovered(i)}
                   onMouseLeave={() => setHovered(null)}
-                  className="group flex items-baseline justify-between gap-4 border-t border-primary-foreground/15 py-8 transition-colors last:border-b hover:border-primary-foreground/40 sm:gap-6"
+                  className="group flex items-center justify-between gap-4 border-t border-primary-foreground/15 py-8 transition-colors last:border-b hover:border-primary-foreground/40 sm:gap-6"
                 >
-                  <div className="flex min-w-0 items-baseline gap-4 sm:gap-6">
-                    <span className="font-display text-base text-secondary tabular-nums">
-                      0{i + 1}
-                    </span>
+                  <div className="flex min-w-0 items-center gap-4 sm:gap-6">
+                    <MasMark className="h-4 w-auto shrink-0 text-secondary sm:h-5" />
                     <span className="font-display text-2xl !text-primary-foreground transition-transform duration-500 group-hover:translate-x-3 min-[400px]:text-3xl sm:text-5xl xl:text-6xl">
                       {s.name}
                     </span>
                   </div>
-                  <span className="hidden max-w-xs text-right text-sm text-primary-foreground/70 xl:block">
-                    {s.blurb}
-                  </span>
-                  <span className="hidden font-display text-secondary text-3xl opacity-0 transition-all duration-500 group-hover:opacity-100 sm:inline">
-                    →
-                  </span>
+                  <div className="flex shrink-0 items-center gap-4">
+                    {s.comingSoon ? (
+                      <span className="rounded-full border border-secondary/50 bg-secondary/15 px-3 py-1 text-xs font-medium uppercase tracking-wider text-secondary">
+                        Próximamente
+                      </span>
+                    ) : (
+                      <span className="hidden max-w-xs text-right text-sm text-primary-foreground/70 xl:block">
+                        {s.blurb}
+                      </span>
+                    )}
+                    <span className="hidden font-display text-secondary text-3xl opacity-0 transition-all duration-500 group-hover:opacity-100 sm:inline">
+                      →
+                    </span>
+                  </div>
                 </Link>
               </li>
             ))}
@@ -216,38 +282,12 @@ function Home() {
         </div>
       </section>
 
-      {/* TIMELINE */}
-      <section className="container-fluid py-32">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="eyebrow">Cómo es la atención</p>
-            <h2 className="mt-6 text-[2.1rem] min-[380px]:text-[2.6rem] min-[480px]:text-5xl lg:text-6xl">Tres momentos, sin sobresaltos.</h2>
-          </div>
-        </div>
-
-        <div className="relative mt-24">
-          <div className="absolute left-0 right-0 top-6 hidden h-px origin-left bg-secondary/40 animate-line-grow lg:block" />
-          <ol className="grid gap-16 lg:grid-cols-3">
-            {steps.map((s, i) => (
-              <li key={i} className="relative">
-                <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-secondary font-display text-xl text-primary-foreground">
-                  {i + 1}
-                </span>
-                <h3 className="mt-8 text-3xl">{s.title}</h3>
-                <p className="mt-4 max-w-sm leading-relaxed text-muted-foreground">
-                  {s.text}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="container-fluid grid gap-16 py-32 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="eyebrow">Preguntas frecuentes</p>
-          <h2 className="mt-6 text-[2.1rem] min-[380px]:text-[2.6rem] min-[480px]:text-5xl lg:text-6xl">Lo que solés preguntarnos.</h2>
+          <h2 className="text-[2.1rem] min-[380px]:text-[2.6rem] min-[480px]:text-5xl lg:text-6xl">
+            Preguntas frecuentes.
+          </h2>
           <p className="mt-6 max-w-sm text-muted-foreground leading-relaxed">
             Y si quedó algo más, escribinos. Nos gusta responder en palabras simples.
           </p>
@@ -278,9 +318,9 @@ function Home() {
                     open ? "grid-rows-[1fr] pb-8 opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
-                  <p className="overflow-hidden max-w-2xl leading-relaxed text-muted-foreground">
+                  <div className="overflow-hidden max-w-2xl leading-relaxed text-muted-foreground">
                     {f.a}
-                  </p>
+                  </div>
                 </div>
               </li>
             );
@@ -293,17 +333,17 @@ function Home() {
         <div className="relative overflow-hidden rounded-[2.5rem] bg-primary px-5 py-16 text-primary-foreground sm:px-16 sm:py-24 lg:px-24">
           <p className="eyebrow !text-primary-foreground/70">Reservá tu turno</p>
           <h2 className="mt-6 max-w-4xl text-[2.1rem] leading-[1.05] !text-primary-foreground min-[380px]:text-[2.6rem] min-[480px]:text-5xl lg:text-7xl">
-            Cuando quieras venir,
-            <br />
-            <span className="text-secondary">acá estamos.</span>
+            Te <span className="text-secondary">esperamos.</span>
           </h2>
           <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-            <a
-              href={`mailto:${CONTACT.email}`}
-              className="inline-flex items-center gap-3 rounded-full bg-primary-foreground w-full justify-center px-6 py-4 text-center font-medium [overflow-wrap:anywhere] sm:w-auto sm:px-8 text-primary transition-all hover:bg-secondary hover:text-primary-foreground"
+            <button
+              type="button"
+              onClick={() => openBooking()}
+              className="inline-flex cursor-pointer items-center gap-3 rounded-full bg-primary-foreground w-full justify-center px-6 py-4 text-center font-medium sm:w-auto sm:px-8 text-primary transition-all hover:bg-secondary hover:text-primary-foreground"
             >
-              {CONTACT.email} →
-            </a>
+              <Calendar className="h-5 w-5" aria-hidden="true" />
+              Sacar turno
+            </button>
             <a
               href={CONTACT.whatsappUrl}
               target="_blank"
@@ -314,13 +354,47 @@ function Home() {
               WhatsApp {CONTACT.phoneDisplay}
             </a>
             <a
-              href={CONTACT.phoneTel}
+              href={`mailto:${CONTACT.email}`}
               className="inline-flex items-center gap-3 rounded-full border border-primary-foreground/30 bg-primary-foreground/10 w-full justify-center px-6 py-4 text-center font-medium [overflow-wrap:anywhere] sm:w-auto sm:px-8 text-primary-foreground transition-all hover:bg-primary-foreground/20"
             >
-              <Phone className="h-5 w-5" aria-hidden="true" />
-              Llamanos {CONTACT.phoneDisplay}
+              {CONTACT.email} →
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* UBICACIÓN / MAPA */}
+      <section id="ubicacion" className="container-fluid pt-16 pb-4">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow">Ubicación</p>
+            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl">
+              Dónde encontrarnos.
+            </h2>
+            <p className="mt-3 flex items-center gap-2 text-muted-foreground">
+              <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
+              {CONTACT.addressDisplay}
+            </p>
+          </div>
+          <a
+            href={CONTACT.mapsShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 self-start text-sm font-medium text-primary underline-grow sm:self-end"
+          >
+            Abrir en Google Maps
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+        <div className="overflow-hidden rounded-[2rem] border border-border/60 shadow-sm">
+          <iframe
+            title="Ubicación de +consultorios — Calle 17 343, Tolosa, La Plata"
+            src={CONTACT.mapsEmbedUrl}
+            className="h-[380px] w-full border-0 sm:h-[480px] lg:h-[520px]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </section>
     </main>

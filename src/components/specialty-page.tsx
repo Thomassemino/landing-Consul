@@ -1,17 +1,19 @@
 import { Link } from "@tanstack/react-router";
+import { useBooking } from "@/components/booking-dialog";
 
 export interface SpecialtyContent {
   eyebrow: string;
   title: string;
   lede: string;
   image: string;
-  consultorios: number;
   experience: string[];
   preparation: string[];
   note?: string;
 }
 
 export function SpecialtyPage({ data }: { data: SpecialtyContent }) {
+  const { openBooking } = useBooking();
+
   return (
     <main className="pt-24">
       {/* Hero */}
@@ -26,20 +28,16 @@ export function SpecialtyPage({ data }: { data: SpecialtyContent }) {
               {data.lede}
             </p>
             <div className="mt-10 flex flex-wrap gap-4 animate-fade-up">
-              <Link to="/" hash="contacto" className="btn-primary">
+              <button
+                type="button"
+                onClick={() => openBooking(data.title)}
+                className="btn-primary cursor-pointer"
+              >
                 Reservar tu turno
-              </Link>
+              </button>
               <Link to="/" className="text-sm underline-grow self-center text-primary">
                 Volver al inicio
               </Link>
-            </div>
-            <div className="mt-14 flex items-center gap-6 text-sm text-muted-foreground">
-              <span className="font-display text-4xl text-secondary">
-                {data.consultorios.toString().padStart(2, "0")}
-              </span>
-              <span className="max-w-[18ch]">
-                {data.consultorios > 1 ? "consultorios disponibles" : "consultorio disponible"} para tu atención
-              </span>
             </div>
           </div>
           <div className="lg:col-span-6">
@@ -67,10 +65,11 @@ export function SpecialtyPage({ data }: { data: SpecialtyContent }) {
           </div>
           <ul className="lg:col-span-7 space-y-8">
             {data.experience.map((item, i) => (
-              <li key={i} className="flex gap-6 border-b border-border pb-8 last:border-0">
-                <span className="font-display text-secondary text-2xl tabular-nums">
-                  {(i + 1).toString().padStart(2, "0")}
-                </span>
+              <li key={i} className="flex items-start gap-5 border-b border-border pb-8 last:border-0">
+                <span
+                  className="mt-2.5 h-2.5 w-2.5 shrink-0 rounded-full bg-secondary"
+                  aria-hidden="true"
+                />
                 <p className="text-lg leading-relaxed text-foreground/85">{item}</p>
               </li>
             ))}
@@ -110,13 +109,13 @@ export function SpecialtyPage({ data }: { data: SpecialtyContent }) {
             Estamos listos para recibirte con tiempo y calma.
           </h2>
           <div className="mt-10">
-            <Link
-              to="/"
-              hash="contacto"
-              className="inline-flex items-center gap-3 rounded-full bg-primary-foreground text-primary px-8 py-4 font-medium hover:bg-secondary hover:text-primary-foreground transition-all"
+            <button
+              type="button"
+              onClick={() => openBooking(data.title)}
+              className="inline-flex cursor-pointer items-center gap-3 rounded-full bg-primary-foreground text-primary px-8 py-4 font-medium hover:bg-secondary hover:text-primary-foreground transition-all"
             >
               Reservar mi turno →
-            </Link>
+            </button>
           </div>
         </div>
       </section>

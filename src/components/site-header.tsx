@@ -15,8 +15,9 @@ import {
 const nav = [
   { to: "/odontologia" as const, label: "Odontología" },
   { to: "/fonoaudiologia" as const, label: "Fonoaudiología" },
-  { to: "/medicina-general" as const, label: "Medicina general" },
-  { to: "/multiespacio" as const, label: "Multiespacio" },
+  { to: "/medicina-integral" as const, label: "Medicina integral" },
+  { to: "/psicologia" as const, label: "Psicología" },
+  { to: "/nutricion" as const, label: "Nutrición" },
 ];
 
 export function SiteHeader() {
@@ -51,7 +52,7 @@ export function SiteHeader() {
             className="h-10 w-auto sm:h-11"
           />
         </Link>
-        <nav className="hidden lg:flex items-center gap-9">
+        <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
           {nav.map((n) => (
             <Link
               key={n.to}

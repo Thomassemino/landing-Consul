@@ -9,7 +9,7 @@ export const Route = createFileRoute("/fonoaudiologia")({
       {
         name: "description",
         content:
-          "Un consultorio para acompañar tu voz, tu audición y tu comunicación con cercanía y profesionalismo.",
+          "Un espacio dedicado a acompañar tu voz, tu audición y tu deglución con cercanía y profesionalismo.",
       },
       { property: "og:title", content: "Fonoaudiología — +consultorios" },
       { property: "og:image", content: img },
@@ -19,10 +19,9 @@ export const Route = createFileRoute("/fonoaudiologia")({
     <SpecialtyPage
       data={{
         eyebrow: "Especialidad",
-        title: "Fonoaudiología, escuchada de verdad.",
-        lede: "Un espacio dedicado a tu voz, tu audición y tu comunicación. Trabajamos a tu ritmo, sin presiones, con un seguimiento personalizado para cada etapa del proceso.",
+        title: "Fonoaudiología",
+        lede: "Un espacio dedicado a tu voz, tu audición y tu deglución. Trabajamos a tu ritmo, sin presiones, con un seguimiento personalizado para cada etapa del proceso.",
         image: img,
-        consultorios: 1,
         experience: [
           "Una entrevista inicial donde nos contás cómo te sentís y qué te trajo hasta acá.",
           "Una evaluación tranquila con herramientas adecuadas para tu edad y necesidad.",
@@ -30,7 +29,6 @@ export const Route = createFileRoute("/fonoaudiologia")({
         ],
         preparation: [
           "Si tenés estudios audiológicos previos, traélos.",
-          "Llegá descansado: la atención requiere concentración.",
           "Si vienen niños, podés acompañarlos sin problema.",
           "Anotá las preguntas que tengas, las respondemos todas.",
         ],

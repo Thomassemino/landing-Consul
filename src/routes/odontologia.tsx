@@ -9,7 +9,7 @@ export const Route = createFileRoute("/odontologia")({
       {
         name: "description",
         content:
-          "Dos consultorios odontológicos diseñados para una atención precisa, cuidada y sin apuros.",
+          "Consultorios odontológicos diseñados para una atención precisa, cuidada y sin apuros.",
       },
       { property: "og:title", content: "Odontología — +consultorios" },
       { property: "og:image", content: img },
@@ -19,22 +19,19 @@ export const Route = createFileRoute("/odontologia")({
     <SpecialtyPage
       data={{
         eyebrow: "Especialidad",
-        title: "Odontología, con tiempo y precisión.",
-        lede: "Te recibimos en consultorios pensados para que la visita al odontólogo deje de sentirse incómoda. Equipamiento moderno, materiales de calidad y un equipo que se toma el tiempo de explicarte cada paso.",
+        title: "Odontología",
+        lede: "Te recibimos en consultorios pensados para que la visita al odontólogo deje de sentirse incómoda. Equipamiento moderno, materiales de calidad y profesionales capacitados.",
         image: img,
-        consultorios: 2,
         experience: [
-          "Una primera consulta calmada, donde escuchamos lo que te preocupa antes de revisar.",
-          "Un diagnóstico claro, con imágenes y explicaciones en palabras simples.",
-          "Un plan de tratamiento a tu ritmo, con prioridades acordadas en conjunto.",
+          "Una primera consulta donde escuchamos lo que te preocupa.",
+          "Un diagnóstico claro, con explicaciones en palabras simples.",
+          "Un plan de tratamiento consensuado, priorizando tus necesidades.",
         ],
         preparation: [
           "Si tomás medicación habitual, contános cuál.",
           "Llegá unos minutos antes para acomodarte.",
           "Si tenés estudios previos, traélos en mano o por mail.",
-          "Vení con la boca limpia, sin necesidad de algo más.",
         ],
-        note: "Próximamente vas a poder consultar tu odontograma e historia clínica desde tu propio espacio digital.",
       }}
     />
   ),
