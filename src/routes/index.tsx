@@ -5,6 +5,12 @@ import logoColor from "@/assets/logo-color.webp";
 import logoWhite from "@/assets/logo-white.webp";
 import { Calendar, ExternalLink, MapPin, MessageCircle } from "lucide-react";
 import { CONTACT } from "@/lib/contact";
+import {
+  buildHomeGraph,
+  buildPageHead,
+  LAST_UPDATED_ISO,
+  LAST_UPDATED_LABEL,
+} from "@/lib/seo";
 import { MasMark } from "@/components/mas-mark";
 import { useBooking } from "@/components/booking-dialog";
 import odontoImg from "@/assets/odontologia.jpg";
@@ -12,17 +18,22 @@ import fonoImg from "@/assets/fonoaudiologia.jpg";
 import medGenImg from "@/assets/medicina-general.jpg";
 import multiImg from "@/assets/multiespacio.jpg";
 
+const HOME_TITLE = "+consultorios — Consultorios médicos en Tolosa, La Plata";
+const HOME_DESCRIPTION =
+  "Odontología, fonoaudiología y medicina integral en Tolosa, La Plata. Reservá tu turno online o por WhatsApp. Próximamente psicología y nutrición.";
+
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "+consultorios — Atención médica que se siente bien" },
-      {
-        name: "description",
-        content:
-          "Odontología, fonoaudiología, medicina integral, psicología y nutrición. Un espacio donde la calidez humana se encuentra con la excelencia profesional.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      path: "/",
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      ogImageAlt: "Espacio de +consultorios con luz natural en Tolosa, La Plata",
+      jsonLd: buildHomeGraph({
+        title: HOME_TITLE,
+        description: HOME_DESCRIPTION,
+      }),
+    }),
   component: Home,
 });
 
@@ -159,6 +170,9 @@ function Home() {
           src={heroImg}
           alt="Espacio de +consultorios con luz natural"
           className="absolute inset-0 h-full w-full object-cover"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           width={1920}
           height={1280}
         />
@@ -167,7 +181,9 @@ function Home() {
 
         <div className="container-fluid relative z-10 flex h-full flex-col justify-end pb-20 pt-32 text-primary-foreground">
           <h1 className="animate-fade-up">
-            <span className="sr-only">+consultorios</span>
+            <span className="sr-only">
+              +consultorios — Consultorios médicos en Tolosa, La Plata
+            </span>
             <img
               src={logoWhite}
               alt=""
@@ -228,6 +244,10 @@ function Home() {
             src={s.image}
             alt=""
             aria-hidden
+            width={1600}
+            height={1200}
+            loading="lazy"
+            decoding="async"
             className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
               hovered === i ? "opacity-30" : "opacity-0"
             }`}
@@ -283,9 +303,9 @@ function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="container-fluid grid gap-16 py-32 lg:grid-cols-12">
+      <section aria-labelledby="faq-heading" className="container-fluid grid gap-16 py-32 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <h2 className="text-[2.1rem] min-[380px]:text-[2.6rem] min-[480px]:text-5xl lg:text-6xl">
+          <h2 id="faq-heading" className="text-[2.1rem] min-[380px]:text-[2.6rem] min-[480px]:text-5xl lg:text-6xl">
             Preguntas frecuentes.
           </h2>
           <p className="mt-6 max-w-sm text-muted-foreground leading-relaxed">
@@ -297,22 +317,25 @@ function Home() {
             const open = openFaq === i;
             return (
               <li key={i} className="border-t border-border last:border-b">
-                <button
-                  onClick={() => setOpenFaq(open ? null : i)}
-                  className="flex w-full items-center justify-between gap-8 py-7 text-left"
-                  aria-expanded={open}
-                >
-                  <span className="font-display text-xl text-primary sm:text-2xl">
-                    {f.q}
-                  </span>
-                  <span
-                    className={`plus-mark text-3xl transition-transform duration-500 ${
-                      open ? "rotate-45" : ""
-                    }`}
+                <h3 className="m-0">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(open ? null : i)}
+                    className="flex w-full items-center justify-between gap-8 py-7 text-left"
+                    aria-expanded={open}
                   >
-                    +
-                  </span>
-                </button>
+                    <span className="font-display text-xl text-primary sm:text-2xl">
+                      {f.q}
+                    </span>
+                    <span
+                      className={`plus-mark text-3xl transition-transform duration-500 ${
+                        open ? "rotate-45" : ""
+                      }`}
+                    >
+                      +
+                    </span>
+                  </button>
+                </h3>
                 <div
                   className={`grid transition-all duration-500 ${
                     open ? "grid-rows-[1fr] pb-8 opacity-100" : "grid-rows-[0fr] opacity-0"
@@ -371,10 +394,10 @@ function Home() {
             <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl">
               Dónde encontrarnos.
             </h2>
-            <p className="mt-3 flex items-center gap-2 text-muted-foreground">
+            <address className="not-italic mt-3 flex items-center gap-2 text-muted-foreground">
               <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
-              {CONTACT.addressDisplay}
-            </p>
+              {CONTACT.address.streetAddress}, {CONTACT.address.postalCode} {CONTACT.address.addressLocality}
+            </address>
           </div>
           <a
             href={CONTACT.mapsShareUrl}
@@ -396,6 +419,10 @@ function Home() {
             allowFullScreen
           />
         </div>
+        <p className="mt-4 text-right text-xs text-muted-foreground">
+          Última actualización:{" "}
+          <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_LABEL}</time>
+        </p>
       </section>
     </main>
   );

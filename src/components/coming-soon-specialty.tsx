@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { CONTACT } from "@/lib/contact";
+import { LAST_UPDATED_ISO, LAST_UPDATED_LABEL } from "@/lib/seo";
 
 export function ComingSoonSpecialty({
   title,
@@ -11,8 +12,18 @@ export function ComingSoonSpecialty({
 }) {
   return (
     <main className="pt-24">
-      <section className="container-fluid py-24 lg:py-36">
+      <article className="container-fluid py-24 lg:py-36">
         <div className="max-w-3xl">
+          <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs text-muted-foreground animate-fade-up">
+            <Link to="/" className="hover:text-primary transition-colors">
+              Inicio
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-primary font-medium">
+              {title}
+            </span>
+          </nav>
+
           <div className="flex flex-wrap items-center gap-4 animate-fade-up">
             <p className="eyebrow">Especialidad</p>
             <span className="inline-flex items-center gap-2 rounded-full border border-secondary/35 bg-secondary/15 px-4 py-1 text-xs font-medium uppercase tracking-[0.18em] text-secondary">
@@ -48,8 +59,13 @@ export function ComingSoonSpecialty({
               </Link>
             </div>
           </div>
+
+          <p className="mt-10 text-xs text-muted-foreground">
+            Última actualización:{" "}
+            <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_LABEL}</time>
+          </p>
         </div>
-      </section>
+      </article>
     </main>
   );
 }

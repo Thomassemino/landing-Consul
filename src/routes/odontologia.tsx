@@ -1,20 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SpecialtyPage } from "@/components/specialty-page";
+import { buildPageHead, buildSpecialtyGraph } from "@/lib/seo";
 import img from "@/assets/odontologia.jpg";
 
+const TITLE = "Consultorios de Odontología en Tolosa | +consultorios";
+const DESCRIPTION =
+  "Atención odontológica en Tolosa, La Plata, con equipamiento moderno, materiales de calidad y profesionales capacitados. Reservá tu turno por WhatsApp.";
+
 export const Route = createFileRoute("/odontologia")({
-  head: () => ({
-    meta: [
-      { title: "Odontología — +consultorios" },
-      {
-        name: "description",
-        content:
-          "Consultorios odontológicos diseñados para una atención precisa, cuidada y sin apuros.",
-      },
-      { property: "og:title", content: "Odontología — +consultorios" },
-      { property: "og:image", content: img },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      path: "/odontologia",
+      title: TITLE,
+      description: DESCRIPTION,
+      ogImage: img,
+      ogImageAlt: "Consultorio de Odontología en +consultorios, Tolosa, La Plata",
+      jsonLd: buildSpecialtyGraph({
+        path: "/odontologia",
+        name: "Odontología",
+        title: TITLE,
+        description: DESCRIPTION,
+        medicalSpecialty: "Dentistry",
+      }),
+    }),
   component: () => (
     <SpecialtyPage
       data={{

@@ -1,17 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ComingSoonSpecialty } from "@/components/coming-soon-specialty";
+import { buildPageHead, buildSpecialtyGraph } from "@/lib/seo";
+
+const TITLE = "Psicología en Tolosa | Próximamente — +consultorios";
+const DESCRIPTION =
+  "Próximamente atención en psicología en +consultorios, Calle 17 343, Tolosa, La Plata. Consultanos por WhatsApp para conocer disponibilidad y novedades.";
 
 export const Route = createFileRoute("/psicologia")({
-  head: () => ({
-    meta: [
-      { title: "Psicología — +consultorios" },
-      {
-        name: "description",
-        content:
-          "Próximamente en +consultorios: espacio de atención en psicología.",
-      },
-      { property: "og:title", content: "Psicología — +consultorios" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      path: "/psicologia",
+      title: TITLE,
+      description: DESCRIPTION,
+      ogImageAlt: "Psicología en +consultorios, Tolosa, La Plata",
+      jsonLd: buildSpecialtyGraph({
+        path: "/psicologia",
+        name: "Psicología",
+        title: TITLE,
+        description: DESCRIPTION,
+        medicalSpecialty: "Psychiatric",
+        comingSoon: true,
+      }),
+    }),
   component: () => <ComingSoonSpecialty title="Psicología" />,
 });

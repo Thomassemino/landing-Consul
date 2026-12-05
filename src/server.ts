@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { buildSitemapXml } from "./lib/seo";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -68,6 +69,40 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const url = new URL(request.url);
+    const targetOrigin =
+      url.hostname === "www.masconsultorios.com"
+        ? "https://masconsultorios.com"
+        : url.origin;
+
+    if (url.pathname === "/medicina-general" || url.pathname === "/medicina-general/") {
+      return Response.redirect(`${targetOrigin}/medicina-integral${url.search}`, 301);
+    }
+
+    if (url.pathname === "/multiespacio" || url.pathname === "/multiespacio/") {
+      return Response.redirect(`${targetOrigin}/`, 301);
+    }
+
+    if (url.hostname === "www.masconsultorios.com") {
+      return Response.redirect(
+        `https://masconsultorios.com${url.pathname}${url.search}`,
+        301,
+      );
+    }
+
+    if (
+      url.pathname === "/sitemap.xml" &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      return new Response(request.method === "HEAD" ? null : buildSitemapXml(), {
+        status: 200,
+        headers: {
+          "content-type": "application/xml; charset=utf-8",
+          "cache-control": "public, max-age=3600",
+        },
+      });
+    }
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

@@ -52,7 +52,7 @@ export function SiteHeader() {
             className="h-10 w-auto sm:h-11"
           />
         </Link>
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
+        <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-7 xl:gap-9">
           {nav.map((n) => (
             <Link
               key={n.to}
@@ -98,7 +98,7 @@ export function SiteHeader() {
               <SheetDescription className="sr-only">
                 Especialidades y reserva de turnos
               </SheetDescription>
-              <nav className="mt-10 flex flex-col">
+              <nav aria-label="Navegación móvil" className="mt-10 flex flex-col">
                 {nav.map((n) => (
                   <SheetClose asChild key={n.to}>
                     <Link

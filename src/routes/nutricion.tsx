@@ -1,17 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ComingSoonSpecialty } from "@/components/coming-soon-specialty";
+import { buildPageHead, buildSpecialtyGraph } from "@/lib/seo";
+
+const TITLE = "Nutrición en Tolosa | Próximamente — +consultorios";
+const DESCRIPTION =
+  "Próximamente atención en nutrición en +consultorios, Calle 17 343, Tolosa, La Plata. Escribinos por WhatsApp para recibir novedades de apertura de agenda.";
 
 export const Route = createFileRoute("/nutricion")({
-  head: () => ({
-    meta: [
-      { title: "Nutrición — +consultorios" },
-      {
-        name: "description",
-        content:
-          "Próximamente en +consultorios: espacio de atención en nutrición.",
-      },
-      { property: "og:title", content: "Nutrición — +consultorios" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      path: "/nutricion",
+      title: TITLE,
+      description: DESCRIPTION,
+      ogImageAlt: "Nutrición en +consultorios, Tolosa, La Plata",
+      jsonLd: buildSpecialtyGraph({
+        path: "/nutricion",
+        name: "Nutrición",
+        title: TITLE,
+        description: DESCRIPTION,
+        medicalSpecialty: "DietNutrition",
+        comingSoon: true,
+      }),
+    }),
   component: () => <ComingSoonSpecialty title="Nutrición" />,
 });

@@ -1,20 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SpecialtyPage } from "@/components/specialty-page";
+import { buildPageHead, buildSpecialtyGraph } from "@/lib/seo";
 import img from "@/assets/medicina-general.jpg";
 
+const TITLE = "Medicina integral en Tolosa, La Plata | +consultorios";
+const DESCRIPTION =
+  "Consultorio de medicina integral en Tolosa, La Plata, para controles, consultas y acompañamiento clínico cercano. Reservá tu turno online o por WhatsApp.";
+
 export const Route = createFileRoute("/medicina-integral")({
-  head: () => ({
-    meta: [
-      { title: "Medicina integral — +consultorios" },
-      {
-        name: "description",
-        content:
-          "Una mirada integral para tu salud. Consultas, controles y orientación con tiempo para cada paciente.",
-      },
-      { property: "og:title", content: "Medicina integral — +consultorios" },
-      { property: "og:image", content: img },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      path: "/medicina-integral",
+      title: TITLE,
+      description: DESCRIPTION,
+      ogImage: img,
+      ogImageAlt: "Consultorio de Medicina integral en +consultorios, Tolosa, La Plata",
+      jsonLd: buildSpecialtyGraph({
+        path: "/medicina-integral",
+        name: "Medicina integral",
+        title: TITLE,
+        description: DESCRIPTION,
+        medicalSpecialty: "PrimaryCare",
+      }),
+    }),
   component: () => (
     <SpecialtyPage
       data={{

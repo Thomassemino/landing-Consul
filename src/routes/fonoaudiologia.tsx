@@ -1,20 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SpecialtyPage } from "@/components/specialty-page";
+import { buildPageHead, buildSpecialtyGraph } from "@/lib/seo";
 import img from "@/assets/fonoaudiologia.jpg";
 
+const TITLE = "Fonoaudiología en Tolosa, La Plata | +consultorios";
+const DESCRIPTION =
+  "Atención fonoaudiológica en Tolosa, La Plata, dedicada a tu voz, audición y deglución. Seguimiento personalizado para niños y adultos. Reservá tu turno.";
+
 export const Route = createFileRoute("/fonoaudiologia")({
-  head: () => ({
-    meta: [
-      { title: "Fonoaudiología — +consultorios" },
-      {
-        name: "description",
-        content:
-          "Un espacio dedicado a acompañar tu voz, tu audición y tu deglución con cercanía y profesionalismo.",
-      },
-      { property: "og:title", content: "Fonoaudiología — +consultorios" },
-      { property: "og:image", content: img },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      path: "/fonoaudiologia",
+      title: TITLE,
+      description: DESCRIPTION,
+      ogImage: img,
+      ogImageAlt: "Consultorio de Fonoaudiología en +consultorios, Tolosa, La Plata",
+      jsonLd: buildSpecialtyGraph({
+        path: "/fonoaudiologia",
+        name: "Fonoaudiología",
+        title: TITLE,
+        description: DESCRIPTION,
+        medicalSpecialty: "SpeechPathology",
+      }),
+    }),
   component: () => (
     <SpecialtyPage
       data={{

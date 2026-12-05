@@ -19,3 +19,4 @@ src/.claude
 Dockerfile
 compose.yaml
 .dockerignore
+AGENTS.md

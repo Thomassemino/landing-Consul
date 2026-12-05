@@ -71,8 +71,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "+consultorios" },
       { name: "theme-color", content: "#004b6d" },
       { property: "og:title", content: "+consultorios" },
-      { property: "og:description", content: "Atención médica que se siente bien." },
+      { property: "og:description", content: "Un espacio donde la calidez humana se encuentra con la excelencia profesional." },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "es_AR" },
+      { property: "og:site_name", content: "+consultorios" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -98,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es-AR">
       <head>
         <HeadContent />
       </head>
